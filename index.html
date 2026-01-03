@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Securia Infosec LLP - Cybersecurity Experts</title>
+    <meta name="description" content="Securia Infosec LLP: A boutique cybersecurity firm providing VAPT, Incident Investigation, and Cyber Audits.">
+    
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Load Lucide Icons (better than local bootstrap icons) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Configure Tailwind for a clean, modern look -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        :root {
+            --primary-color: #03a9f4; /* Cyan/Blue Accent */
+            --dark-background: #0f172a; /* Slate 900 */
+            --dark-secondary: #1e293b; /* Slate 800 */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-background);
+            color: #e2e8f0; /* Light text color */
+        }
+        .header {
+            background-color: var(--dark-secondary);
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+        .section-title h1 {
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 8px;
+        }
+        .section-title h1::after {
+            content: '';
+            position: absolute;
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--primary-color);
+            bottom: 0;
+            left: calc(50% - 40px);
+        }
+        .card-icon-bg {
+            background-color: var(--primary-color);
+            color: var(--dark-background);
+        }
+        .hero {
+            /* Background image style remains here, but the image is set via CSS/JS later for a real deployment,
+               or you can set a fallback here. For now, using a gradient overlay for the dark theme. */
+            background-image: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8));
+            background-size: cover;
+            background-position: center;
+        }
+        /* Custom styling for the mobile menu toggle */
+        #navmenu.active {
+            right: 0;
+        }
+        #navmenu {
+            transition: right 0.3s ease-in-out;
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 250px;
+            height: 100%;
+            background: var(--dark-secondary);
+            padding: 20px;
+            box-shadow: -2px 0 5px rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+        @media (min-width: 1024px) {
+            #navmenu {
+                position: static;
+                width: auto;
+                height: auto;
+                background: none;
+                padding: 0;
+                box-shadow: none;
+                right: auto;
+            }
+        }
+    </style>
+</head>
+
+<body class="antialiased min-h-screen">
+
+    <!-- Header -->
+    <header id="header" class="header sticky top-0 w-full flex items-center justify-center p-4 lg:px-8">
+        <div class="container mx-auto flex items-center justify-between">
+            <a href="#hero" class="logo flex items-center space-x-2">
+                <!-- LOGO IMAGE INTEGRATION -->
+                <img 
+                    src="./assets/img/securia_logo.png" 
+                    alt="Securia Infosec Logo" 
+                    class="h-8 w-auto object-contain rounded-lg"
+                    onerror="this.onerror=null; this.src='https://placehold.co/32x32/0f172a/03a9f4?text=S';" 
+                >
+                <h1 class="text-xl lg:text-2xl font-extrabold text-white">Securia Infosec</h1>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav id="navmenu" class="navmenu hidden lg:block">
+                <ul class="flex space-x-6">
+                    <li><a href="#hero" class="text-cyan-400 hover:text-cyan-200 transition duration-300 font-medium">Home</a></li>
+                    <li><a href="#about" class="text-white hover:text-cyan-400 transition duration-300 font-medium">About</a></li>
+                    <li><a href="#why-us" class="text-white hover:text-cyan-400 transition duration-300 font-medium">Why Us</a></li>
+                    <li><a href="#services" class="text-white hover:text-cyan-400 transition duration-300 font-medium">Services</a></li>
+                    <li><a href="#contact" class="text-white hover:text-cyan-400 transition duration-300 font-medium">Contact</a></li>
+                </ul>
+            </nav>
+
+            <!-- Mobile Nav Toggle -->
+            <button id="mobile-nav-toggle" class="lg:hidden text-white text-3xl z-[1001]" aria-label="Toggle Navigation">
+                <i data-lucide="menu"></i>
+            </button>
+            
+            <!-- Mobile Menu Overlay (hidden by default) -->
+             <nav id="mobile-nav" class="navmenu fixed top-0 right-[-300px] w-64 h-full p-6 shadow-2xl transition-all duration-300 lg:hidden bg-slate-800">
+                <button id="mobile-nav-close" class="absolute top-4 right-4 text-white text-3xl"><i data-lucide="x"></i></button>
+                <ul class="flex flex-col space-y-4 pt-10">
+                    <li><a href="index.html#hero" class="text-cyan-400 text-lg hover:text-cyan-200 transition duration-300 block p-2 rounded">Home</a></li>
+                    <li><a href="index.html#about" class="text-cyan-400 text-lg hover:text-cyan-200 transition duration-300 block p-2 rounded">About</a></li>
+                    <li><a href="index.html#why-us" class="text-cyan-400 text-lg hover:text-cyan-200 transition duration-300 block p-2 rounded">Why Us</a></li>
+                    <!-- Highlighted Services link since this is a detail page within the Services section -->
+                    <li><a href="index.html#services" class="text-cyan-400 text-lg font-bold bg-slate-900 transition duration-300 block p-2 rounded">Services</a></li>
+                    <li><a href="index.html#contact" class="text-cyan-400 text-lg hover:text-cyan-200 transition duration-300 block p-2 rounded">Contact</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="main">
+
+<!-- Main Container: Holds Background Image, Fixed Scroll, and Dimming Overlay -->
+<div 
+    id="hero-container"
+    class="relative min-h-screen"
+    style="
+        /* Local image path - MAKE SURE THIS PATH IS CORRECT IN YOUR PROJECT! */
+        background-image: url('assets/img/background.jpg');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed; /* Parallax effect */
+    "
+>
+    <!-- Dark Overlay for Readability and Dim Effect (opacity: 70%) -->
+    <div class="absolute inset-0 bg-black opacity-70"></div>
+
+    <!-- Hero Section Content (Sits above the overlay) -->
+    <section id="hero" class="relative z-10 h-screen flex items-center justify-center text-center text-white p-4">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold leading-tight tracking-wider">
+                Worried About <span class="text-cyan-400">Cyber Threats?</span>
+            </h1>
+            <p class="mt-4 text-xl sm:text-2xl font-light">
+                We secure your digital world so you can focus on innovation and growth.
+            </p>
+            <a href="#contact" class="mt-8 inline-block px-8 py-3 text-lg font-bold text-black bg-cyan-400 rounded-full hover:bg-cyan-300 transition duration-300 shadow-xl transform hover:scale-105">
+                Get a Free Consultation
+            </a>
+        </div>
+    </section><!-- /Hero Section -->
+</div>
+
+        <!-- About Section -->
+        <section id="about" class="about section py-16 lg:py-24 px-4">
+            <!-- Section Title -->
+            <div class="container mx-auto text-center max-w-4xl mb-12">
+                <div class="section-title">
+                    <h1 class="text-4xl font-bold mb-4">About Us</h1>
+                </div>
+                <h5 class="text-lg font-light text-slate-300">
+                    We Are Securia InfoSec LLP - A Boutique Cybersecurity Firm Run & Managed By Cybersecurity Experts. We Offer Niche Services To Protect Our Customers From Cyber-threats.
+                </h5>
+            </div><!-- End Section Title -->
+
+            <div class="container mx-auto">
+                <div class="flex flex-wrap lg:flex-nowrap items-center gap-8">
+                    <div class="w-full lg:w-1/2 rounded-xl overflow-hidden shadow-2xl">
+                        <!-- EXPERTISE IMAGE INTEGRATION: Our_Expertise.jpg -->
+                        <img 
+                            src="./assets/img/Our_Expertise.jpg" 
+                            class="w-full h-auto object-cover" 
+                            alt="Our Expertise in Cybersecurity"
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x600/1e293b/03a9f4?text=Cybersecurity+Expertise';"
+                        >
+                    </div>
+                    <div class="w-full lg:w-1/2 content p-4 lg:p-0">
+                        <h2 class="text-3xl font-bold text-white mb-4">Our Expertise</h2>
+                        <p class="italic text-slate-400 mb-6">
+                            By understanding your corporate environment, IT infrastructure and business goals, we provide practical, actionable, and scalable strategies that strengthen your security posture and reduce cyber risk.
+                        </p>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <i data-lucide="check-circle" class="text-cyan-400 mr-3 mt-1 flex-shrink-0"></i>
+                                <span><h5 class="font-semibold text-white">Ethical Hacking & Cyber Investigation</h5></span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-lucide="check-circle" class="text-cyan-400 mr-3 mt-1 flex-shrink-0"></i>
+                                <span><h5 class="font-semibold text-white">Cyber Risk Evaluation & Assessment</h5></span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-lucide="check-circle" class="text-cyan-400 mr-3 mt-1 flex-shrink-0"></i>
+                                <span><h5 class="font-semibold text-white">Cyber Security Consulting & Advisory</h5></span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section><!-- /About Section -->
+
+
+        <!-- Why Us Section -->
+        <section id="why-us" class="why-us section py-16 lg:py-24 px-4 bg-slate-800">
+
+            <!-- Section Title -->
+            <div class="container mx-auto text-center max-w-4xl mb-12">
+                <div class="section-title">
+                    <h1 class="text-4xl font-bold mb-4">Why Us</h1>
+                </div>
+                <h5 class="text-lg font-light text-slate-300">
+                    We deliver customized cybersecurity services tailored to protect your business, giving you measurable advisory and a clear edge over evolving threats.
+                </h5>
+            </div><!-- End Section Title -->
+
+            <div class="container mx-auto">
+                <div class="grid md:grid-cols-3 gap-8">
+
+                    <!-- Card Item 1: Our Identity -->
+                    <div class="card bg-slate-900 rounded-xl overflow-hidden shadow-xl hover:shadow-cyan-500/50 transition duration-300 p-6 relative">
+                       <div class="img mb-4 rounded-lg overflow-hidden">
+    <!-- Placeholder for Our_Identity.jpg - Kept Placeholder as requested only for logo and expertise image -->
+    <img src="./assets/img/Our_Identity.jpg?text=Our+Identity" alt="Our Identity" class="w-full h-auto">
+    <!-- Icon removed -->
+</div>
+
+                        <h2 class="title text-2xl font-bold mb-3 mt-6 text-center">
+    <a href="#" class="stretched-link text-white hover:text-cyan-400 transition duration-300">Our Identity</a>
+</h2>
+
+                        <p class="text-slate-400 text-sm text-justify">
+                            Securia InfoSec LLP, founded in 2019, is a boutique cybersecurity firm led by expert professionals. We provide essential services with integrity, clarity, and agility, helping businesses confidently build resilience, protect themselves, and stay ahead of emerging cyber threats effectively, proactively, and with lasting results.
+                        </p>
+                    </div><!-- End Card Item -->
+
+                    <!-- Card Item 2: Our Values -->
+                    <div class="card bg-slate-900 rounded-xl overflow-hidden shadow-xl hover:shadow-cyan-500/50 transition duration-300 p-6 relative">
+                       <div class="img mb-4 rounded-lg overflow-hidden">
+    <!-- Placeholder for Our_Values.jpg -->
+    <img src="./assets/img/Our_Values.jpg?text=Our+Values" alt="Our Values" class="w-full h-auto">
+    <!-- Icon removed -->
+</div>
+                        <h2 class="title text-2xl font-bold mb-3 mt-6 text-center">
+    <a href="#" class="stretched-link text-white hover:text-cyan-400 transition duration-300">Our Values</a>
+</h2>
+                        <p class="text-slate-400 text-sm text-justify">
+                            At Securia, security is a responsibility, not just a service. We provide solutions with integrity, clarity, and agility, simplifying complex challenges, building lasting trust, and helping organizations stay ahead of emerging cyber threats effectively, proactively, and with comprehensive strategies for operational security and business continuity.
+                        </p>
+                    </div><!-- End Card Item -->
+
+                    <!-- Card Item 3: Our Vision -->
+                    <div class="card bg-slate-900 rounded-xl overflow-hidden shadow-xl hover:shadow-cyan-500/50 transition duration-300 p-6 relative">
+                        <div class="img mb-4 rounded-lg overflow-hidden">
+    <!-- Placeholder for Our_Vision.jpg -->
+    <img src="./assets/img/Our_Vision.jpg?text=Our+Vision" alt="Our Vision" class="w-full h-auto">
+    <!-- Icon removed -->
+</div>
+                        <h2 class="title text-2xl font-bold mb-3 mt-6 text-center">
+    <a href="#" class="stretched-link text-white hover:text-cyan-400 transition duration-300">Our Vision</a>
+</h2>
+                        <p class="text-slate-400 text-sm text-justify">
+                            Our vision at Securia is to build strong cybersecurity foundations that support business growth. We provide guidance with integrity, clarity, and agility, empowering organizations with resilience and proactive defense against emerging cyber threats effectively, proactively, and enabling them to innovate confidently and thrive sustainably.
+                        </p>
+                    </div><!-- End Card Item -->
+
+                </div>
+            </div>
+
+        </section><!-- /Why Us Section -->
+
+        <!-- Services Section -->
+        <section id="services" class="services section py-16 lg:py-24 px-4">
+
+            <!-- Section Title -->
+            <div class="container mx-auto text-center max-w-4xl mb-12">
+                <div class="section-title">
+                    <h1 class="text-4xl font-bold mb-4">Our Services</h1>
+                </div>
+                <h5 class="text-lg font-light text-slate-300">
+                    We provide customized, infrastructure-focused cybersecurity that protects your systems and keeps you ahead of threats.
+                </h5>
+            </div><!-- End Section Title -->
+
+            <div class="container mx-auto">
+                <div class="grid md:grid-cols-3 gap-8">
+
+                    <!-- Service Item 1: VAPT -->
+                    <div class="service-item bg-slate-900 p-8 rounded-xl shadow-xl hover:bg-slate-700 transition duration-300 relative group">
+                        <div class="icon w-14 h-14 flex items-center justify-center rounded-full card-icon-bg mb-4">
+                            <i data-lucide="bug" class="w-6 h-6"></i>
+                        </div>
+                        <a href="VAPT.html" class="stretched-link">
+                            <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition duration-300">Vulnerability Assessment Penetration Testing (VAPT)</h3>
+                        </a>
+                        <p class="mt-2 text-slate-400">With our expertise, we identify security weakness, loopholes and bugs in various components within your IT infrastructure.</p>
+                    </div><!-- End Service Item -->
+
+                    <!-- Service Item 2: Investigation -->
+                    <div class="service-item bg-slate-900 p-8 rounded-xl shadow-xl hover:bg-slate-700 transition duration-300 relative group">
+                        <div class="icon w-14 h-14 flex items-center justify-center rounded-full card-icon-bg mb-4">
+                            <i data-lucide="search-code" class="w-6 h-6"></i>
+                        </div>
+                        <a href="cyber_threat&incident_investigation.html" class="stretched-link">
+                            <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition duration-300">Cyber Threat & Incident Investigation</h3>
+                        </a>
+                        <p class="mt-2 text-slate-400">In case of a cyber incident, we conduct thorough investigation to find the root cause, security gap and solution to mitigate.</p>
+                    </div><!-- End Service Item -->
+
+                    <!-- Service Item 3: Audits -->
+                    <div class="service-item bg-slate-900 p-8 rounded-xl shadow-xl hover:bg-slate-700 transition duration-300 relative group">
+                        <div class="icon w-14 h-14 flex items-center justify-center rounded-full card-icon-bg mb-4">
+                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        </div>
+                        <a href="internal_cyber_audit.html" class="stretched-link">
+                            <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition duration-300">Internal Cyber Security Audits</h3>
+                        </a>
+                        <p class="mt-2 text-slate-400">We evaluate cyber security compliances considering the current security posture, policy and industry accepted standards.</p>
+                    </div><!-- End Service Item -->
+
+                </div>
+            </div>
+
+        </section><!-- /Services Section -->
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact section py-16 lg:py-24 px-4 bg-slate-800">
+
+            <!-- Section Title -->
+            <div class="container mx-auto text-center max-w-4xl mb-12">
+                <div class="section-title">
+                    <h1 class="text-4xl font-bold mb-4">Contact Us</h1>
+                </div>
+                <h5 class="text-lg font-light text-slate-300">
+                    Your security journey starts here—reach out and let Securia assist you to protect what matters most
+                </h5>
+            </div><!-- End Section Title -->
+
+            <div class="container mx-auto max-w-5xl">
+
+                <!-- Contact Info Blocks -->
+                <div class="grid md:grid-cols-3 gap-6 mb-12">
+
+                    <!-- Address -->
+                    <div class="info-item flex flex-col items-center justify-center text-center p-6 bg-slate-900 rounded-xl shadow-lg">
+                        <div class="w-12 h-12 flex items-center justify-center rounded-full bg-cyan-400 text-slate-900 mb-3">
+                            <i data-lucide="map-pin" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white">Address</h3>
+                        <h6 class="text-slate-400 mt-1">4th Floor, B-wing, Gopal House, Opp. Harshal Hall, Karve Road, Pune 411038</h6>
+                    </div><!-- End Info Item -->
+
+                    <!-- Call Us -->
+                    <div class="info-item flex flex-col items-center justify-center text-center p-6 bg-slate-900 rounded-xl shadow-lg border-y-4 border-cyan-400">
+                        <div class="w-12 h-12 flex items-center justify-center rounded-full bg-cyan-400 text-slate-900 mb-3">
+                            <i data-lucide="phone" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white">Call Us</h3>
+                        <h6 class="text-slate-400 mt-1">+91 9922411653</h6>
+                    </div><!-- End Info Item -->
+
+                    <!-- Email Us -->
+                    <div class="info-item flex flex-col items-center justify-center text-center p-6 bg-slate-900 rounded-xl shadow-lg">
+                        <div class="w-12 h-12 flex items-center justify-center rounded-full bg-cyan-400 text-slate-900 mb-3">
+                            <i data-lucide="mail" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white">Email Us</h3>
+                        <h6 class="text-slate-400 mt-1">info@securiainfosec.com</h6>
+                    </div><!-- End Info Item -->
+
+                </div>
+
+                <!-- Contact Form -->
+                <form id="contactForm" class="p-8 bg-slate-900 rounded-xl shadow-2xl">
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <input type="text" name="name" class="w-full p-3 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:ring-cyan-400 focus:border-cyan-400" placeholder="Your Name" required>
+                        </div>
+                        <div>
+                            <input type="email" name="email" class="w-full p-3 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:ring-cyan-400 focus:border-cyan-400" placeholder="Your Email" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <input type="text" name="subject" class="w-full p-3 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:ring-cyan-400 focus:border-cyan-400" placeholder="Subject" required>
+                    </div>
+
+                    <div class="mb-6">
+                        <textarea name="message" rows="6" class="w-full p-3 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:ring-cyan-400 focus:border-cyan-400" placeholder="Message" required></textarea>
+                    </div>
+
+                    <div class="text-center">
+                        <!-- Messages (managed by JS) -->
+                        <div id="loading" class="hidden text-cyan-400 mb-3">Sending...</div>
+                        <div id="errorMessage" class="hidden text-red-500 mb-3"></div>
+                        <div id="sentMessage" class="hidden text-green-500 mb-3">Your message has been sent. Thank you!</div>
+
+                        <button type="submit" class="inline-block px-10 py-3 text-lg font-bold text-slate-900 bg-cyan-400 rounded-full hover:bg-cyan-300 transition duration-300 shadow-xl transform hover:scale-[1.02]">
+                            Send Message
+                        </button>
+                    </div>
+                </form><!-- End Contact Form -->
+
+            </div>
+
+        </section><!-- /Contact Section -->
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer" class="footer light-background py-10 px-4 bg-slate-900 border-t border-slate-700">
+        <div class="container mx-auto text-center">
+            <h3 class="sitename text-3xl font-extrabold text-white mb-2">Securia Infosec LLP</h3>
+            <p class="text-slate-400 mb-6">Let's Secure Your Business Together</p>
+            <div class="social-links flex justify-center space-x-4 mb-8">
+                <a href="https://www.facebook.com/securiainfosec/" target="_blank" class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-700 text-white hover:bg-cyan-400 transition duration-300" aria-label="Facebook">
+                    <i data-lucide="facebook" class="w-5 h-5"></i>
+                </a>
+                <a href="https://www.instagram.com/securiainfosec/" target="_blank" class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-700 text-white hover:bg-cyan-400 transition duration-300" aria-label="Instagram">
+                    <i data-lucide="instagram" class="w-5 h-5"></i>
+                </a>
+                <a href="https://www.linkedin.com/company/securia-infosec-llp" target="_blank" class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-700 text-white hover:bg-cyan-400 transition duration-300" aria-label="LinkedIn">
+                    <i data-lucide="linkedin" class="w-5 h-5"></i>
+                </a>
+            </div>
+            <div class="copyright text-slate-500 text-sm">
+                <span>&copy; Copyright </span><strong class="px-1 sitename font-bold text-white">Securia Infosec LLP</strong><span>All Rights Reserved</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll Top -->
+    <button id="scroll-top" class="fixed bottom-6 right-6 w-10 h-10 bg-cyan-400 text-slate-900 rounded-full shadow-lg flex items-center justify-center opacity-0 transition-opacity duration-300 z-50 hover:bg-cyan-300" aria-label="Scroll to top">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Lucide Icons
+            lucide.createIcons();
+            
+            // --- Mobile Navigation Toggle ---
+            const navToggle = document.getElementById('mobile-nav-toggle');
+            const navClose = document.getElementById('mobile-nav-close');
+            const mobileNav = document.getElementById('mobile-nav');
+            const navLinks = mobileNav.querySelectorAll('a');
+
+            const toggleMobileNav = (show) => {
+                if (show) {
+                    mobileNav.style.right = '0';
+                    navToggle.style.display = 'none'; // Hide hamburger icon when menu is open
+                    document.body.style.overflow = 'hidden'; // Prevent scrolling when menu is open
+                } else {
+                    mobileNav.style.right = '-300px';
+                    navToggle.style.display = 'block'; // Show hamburger icon when menu is closed
+                    document.body.style.overflow = '';
+                }
+            };
+
+            navToggle.addEventListener('click', () => toggleMobileNav(true));
+            navClose.addEventListener('click', () => toggleMobileNav(false));
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => toggleMobileNav(false));
+            });
+
+
+            // --- Scroll Top Button Visibility ---
+            const scrollTopButton = document.getElementById('scroll-top');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    scrollTopButton.classList.remove('opacity-0');
+                    scrollTopButton.classList.add('opacity-100');
+                } else {
+                    scrollTopButton.classList.remove('opacity-100');
+                    scrollTopButton.classList.add('opacity-0');
+                }
+            });
+
+            // Scroll to top function
+            scrollTopButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+
+            // --- Contact Form Submission Simulation ---
+            const form = document.getElementById('contactForm');
+            const loading = document.getElementById('loading');
+            const errorMessage = document.getElementById('errorMessage');
+            const sentMessage = document.getElementById('sentMessage');
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Reset messages
+                loading.classList.remove('hidden');
+                errorMessage.classList.add('hidden');
+                sentMessage.classList.add('hidden');
+
+                // Simulate API call delay
+                setTimeout(() => {
+                    loading.classList.add('hidden');
+
+                    // Simulate success (always succeeds for this client-side demo)
+                    const isSuccess = true; 
+
+                    if (isSuccess) {
+                        sentMessage.classList.remove('hidden');
+                        form.reset(); // Clear form on success
+                    } else {
+                        // This path is currently not taken, but here for completeness
+                        errorMessage.classList.remove('hidden');
+                        errorMessage.textContent = 'An error occurred while sending your message. Please try again later.';
+                    }
+                }, 1500); // 1.5 second delay
+            });
+
+            // --- Smooth Scrolling for Navigation (optional, but good UX) ---
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

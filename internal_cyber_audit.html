@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internal Cyber Security Audits - Securia Infosec</title>
+    <meta name="description" content="Securia Infosec LLP Internal Cyber Security Audit Service: From evaluation to advisory, we align security with your goals.">
+    
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Load Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Configure Tailwind for a clean, modern look (Matching existing theme) -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        :root {
+            --primary-color: #03a9f4; /* Cyan/Blue Accent */
+            --dark-background: #0f172a; /* Slate 900 */
+            --dark-secondary: #1e293b; /* Slate 800 */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-background);
+            color: #e2e8f0; /* Light text color */
+        }
+        .header {
+            background-color: var(--dark-secondary);
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+        .section-title h1 {
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 8px;
+        }
+        .section-title h1::after {
+            content: '';
+            position: absolute;
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--primary-color);
+            bottom: 0;
+            left: calc(50% - 40px);
+        }
+        /* Page Title/Hero Style for Services Page */
+        .page-title {
+            background-color: var(--dark-secondary);
+            padding: 8rem 0 3rem 0; /* Add padding for header clearance */
+            color: white;
+            text-align: center;
+        }
+        .page-title h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .breadcrumbs ol {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+            margin-top: 1rem;
+        }
+        .breadcrumbs ol li {
+            font-size: 1rem;
+            color: #94a3b8; /* Slate 400 */
+            padding: 0 0.5rem;
+        }
+        .breadcrumbs ol li a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .breadcrumbs ol li a:hover {
+            color: #e0f2fe; /* Cyan 100 */
+        }
+        .breadcrumbs ol li:not(:last-child)::after {
+            content: "/";
+            padding-left: 0.5rem;
+            color: #475569; /* Slate 600 */
+        }
+        /* Service Approach List */
+        .services-list a {
+            display: block;
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            background-color: var(--dark-secondary);
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .services-list a:hover {
+            background-color: var(--primary-color);
+            color: var(--dark-background);
+        }
+        /* Custom styling for the mobile menu toggle */
+        #navmenu.active {
+            right: 0;
+        }
+        #navmenu {
+            transition: right 0.3s ease-in-out;
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 250px;
+            height: 100%;
+            background: var(--dark-secondary);
+            padding: 20px;
+            box-shadow: -2px 0 5px rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+        @media (min-width: 1024px) {
+            #navmenu {
+                position: static;
+                width: auto;
+                height: auto;
+                background: none;
+                padding: 0;
+                box-shadow: none;
+                right: auto;
+            }
+        }
+    </style>
+</head>
+
+<body class="antialiased min-h-screen">
+
+    <!-- Header (Logo updated here) -->
+    <header id="header" class="header sticky top-0 w-full flex items-center justify-center p-4 lg:px-8">
+        <div class="container mx-auto flex items-center justify-between">
+            <a href="index.html" class="logo flex items-center space-x-3">
+                <!-- LOGO IMAGE: Replace src with your actual logo path -->
+                <img src="assets/img/securia_logo.png" alt="Securia Infosec Logo" class="h-8 w-auto">
+                <h1 class="text-xl lg:text-2xl font-extrabold text-white">Securia Infosec</h1>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav id="navmenu" class="navmenu hidden lg:block">
+                <ul class="flex space-x-6">
+                    <li><a href="index.html#hero" class="text-white hover:text-cyan-400 transition duration-300 font-medium">Home</a></li>
+                    <li><a href="index.html#about" class="text-white hover:text-cyan-400 transition duration-300 font-medium">About</a></li>
+                    <li><a href="index.html#why-us" class="text-white hover:text-cyan-400 transition duration-300 font-medium">Why Us</a></li>
+                    <li><a href="index.html#services" class="text-cyan-400 hover:text-cyan-200 transition duration-300 font-medium">Services</a></li>
+                    <li><a href="index.html#contact" class="text-white hover:text-cyan-400 transition duration-300 font-medium">Contact</a></li>
+                </ul>
+            </nav>
+
+            <!-- Mobile Nav Toggle -->
+            <button id="mobile-nav-toggle" class="lg:hidden text-white text-3xl z-[1001]" aria-label="Toggle Navigation">
+                <i data-lucide="menu"></i>
+            </button>
+            
+              <!-- Mobile Menu Overlay (hidden by default) -->
+             <nav id="mobile-nav" class="navmenu fixed top-0 right-[-300px] w-64 h-full p-6 shadow-2xl transition-all duration-300 lg:hidden bg-slate-800">
+                <button id="mobile-nav-close" class="absolute top-4 right-4 text-white text-3xl"><i data-lucide="x"></i></button>
+                <ul class="flex flex-col space-y-4 pt-10">
+                    <li><a href="index.html#hero" class="text-cyan-400 text-lg hover:text-cyan-200 transition duration-300 block p-2 rounded">Home</a></li>
+                    <li><a href="index.html#about" class="text-cyan-400 text-lg hover:text-cyan-200 transition duration-300 block p-2 rounded">About</a></li>
+                    <li><a href="index.html#why-us" class="text-cyan-400 text-lg hover:text-cyan-200 transition duration-300 block p-2 rounded">Why Us</a></li>
+                    <!-- Highlighted Services link since this is a detail page within the Services section -->
+                    <li><a href="index.html#services" class="text-cyan-400 text-lg font-bold bg-slate-900 transition duration-300 block p-2 rounded">Services</a></li>
+                    <li><a href="index.html#contact" class="text-cyan-400 text-lg hover:text-cyan-200 transition duration-300 block p-2 rounded">Contact</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="main">
+
+        <!-- Page Title -->
+        <div class="page-title bg-slate-800">
+            <div class="container mx-auto position-relative max-w-7xl px-4">
+                <h1 class="text-4xl sm:text-5xl font-extrabold text-cyan-400">Internal Cyber Security Audits</h1>
+                <p class="mt-2 text-lg text-slate-300">From evaluation to advisory, we align security with your goals.</p>
+                <nav class="breadcrumbs">
+                    <ol>
+                        <li><a href="index.html">Home</a></li>
+                        <li class="current">Service Details</li>
+                    </ol>
+                </nav>
+            </div>
+        </div><!-- End Page Title -->
+
+        <!-- Service Details Section -->
+        <section id="service-details" class="service-details section py-16 lg:py-24 px-4">
+
+            <div class="container mx-auto max-w-7xl">
+
+                <div class="flex flex-wrap lg:flex-nowrap gap-8">
+
+                    <!-- Left Sidebar: Our Approach -->
+                    <div class="w-full lg:w-1/3 p-6 bg-slate-800 rounded-xl shadow-2xl h-fit" data-aos="fade-up" data-aos-delay="100">
+                        <h3 class="text-2xl font-bold text-white mb-4 border-b border-cyan-400 pb-2">Our Approach</h3>
+                        <p class="text-slate-400 mb-6 text-sm text-justify">Our audits evaluate systems to expose hidden risks, analyze and measure control effectiveness, and provide actionable steps to strengthen your overall security posture. Through tailored advisory, we guide you in aligning defenses with business goals and recognized standards, helping your organization elevate resilience against evolving threats.</p>
+                        <div class="services-list space-y-2">
+                            <a href="#" class="block bg-slate-900 hover:bg-cyan-400 hover:text-slate-900 transition duration-300"><b>Assess</b></a>
+                            <a href="#" class="block bg-slate-900 hover:bg-cyan-400 hover:text-slate-900 transition duration-300"><b>Analyze</b></a>
+                            <a href="#" class="block bg-slate-900 hover:bg-cyan-400 hover:text-slate-900 transition duration-300"><b>Prioritize</b></a>
+                            <a href="#" class="block bg-slate-900 hover:bg-cyan-400 hover:text-slate-900 transition duration-300"><b>Recommend</b></a>
+                            <a href="#" class="block bg-slate-900 hover:bg-cyan-400 hover:text-slate-900 transition duration-300"><b>Elevate</b></a>
+                        </div>
+                    </div>
+
+                    <!-- Right Content: Description and Benefits -->
+                    <div class="w-full lg:w-2/3" data-aos="fade-up" data-aos-delay="200">
+                        <!-- UPDATED IMAGE TAG: Ready for your specific image URL -->
+                        <img src="assets/img/services_internal_audit.jpg" alt="Image representing Internal Cyber Security Audits with data analysis and security controls" class="w-[700px] h-auto object-cover rounded-xl shadow-xl mb-6">
+                        
+                        <h4 class="text-3xl font-bold text-cyan-400 mb-4">Uncover Risks. Strengthen Defenses. Elevate Security.</h4>
+                        <p class="text-slate-300 mb-6 text-lg text-justify">
+                            We conduct thorough audits of infrastructure, applications, and internal processes to identify vulnerabilities, compliance gaps, and security weaknesses. Our advisory services provide tailored guidance to align your security posture with business goals, industry standards, and evolving threats. You Get:
+                        </p>
+                        
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-start">
+                                <i data-lucide="check-circle" class="text-cyan-400 mr-3 mt-1 flex-shrink-0 w-6 h-6"></i>
+                                <span class="text-slate-300">A detailed audit report with risk heatmaps, control effectiveness scoring, and prioritized recommendations.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-lucide="check-circle" class="text-cyan-400 mr-3 mt-1 flex-shrink-0 w-6 h-6"></i>
+                                <span class="text-slate-300">Advisory support to align with frameworks like ISO 27001, NIST, and CIS Controls.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-lucide="check-circle" class="text-cyan-400 mr-3 mt-1 flex-shrink-0 w-6 h-6"></i>
+                                <span class="text-slate-300">Actionable roadmap to strengthen defenses, enhance resilience, and mature security processes.</span>
+                            </li>
+                        </ul>
+                        
+                        <p class="text-slate-400 text-base text-justify">
+                            By partnering with Securia, you gain more than an audit—you gain a trusted security advisor. Our deep expertise, structured approach, and focus on practical outcomes ensure your organization not only meets compliance but also achieves real resilience. With Securia, you stay ahead of threats, protect critical assets, and build long-term confidence in your digital operations.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section><!-- /Service Details Section -->
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer" class="footer light-background py-10 px-4 bg-slate-900 border-t border-slate-700">
+        <div class="container mx-auto text-center">
+            <h3 class="sitename text-3xl font-extrabold text-white mb-2">Securia Infosec LLP</h3>
+            <p class="text-slate-400 mb-6">Let's Secure Your Business Together</p>
+            <div class="social-links flex justify-center space-x-4 mb-8">
+                <a href="https://www.facebook.com/securiainfosec/" target="_blank" class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-700 text-white hover:bg-cyan-400 transition duration-300" aria-label="Facebook">
+                    <i data-lucide="facebook" class="w-5 h-5"></i>
+                </a>
+                <a href="https://www.instagram.com/securiainfosec/" target="_blank" class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-700 text-white hover:bg-cyan-400 transition duration-300" aria-label="Instagram">
+                    <i data-lucide="instagram" class="w-5 h-5"></i>
+                </a>
+                <a href="https://www.linkedin.com/company/securia-infosec-llp" target="_blank" class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-700 text-white hover:bg-cyan-400 transition duration-300" aria-label="LinkedIn">
+                    <i data-lucide="linkedin" class="w-5 h-5"></i>
+                </a>
+            </div>
+            <div class="copyright text-slate-500 text-sm">
+                <span>&copy; Copyright </span><strong class="px-1 sitename font-bold text-white">Securia Infosec LLP</strong><span>All Rights Reserved</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll Top and JS for Interactivity -->
+    <button id="scroll-top" class="fixed bottom-6 right-6 w-10 h-10 bg-cyan-400 text-slate-900 rounded-full shadow-lg flex items-center justify-center opacity-0 transition-opacity duration-300 z-50 hover:bg-cyan-300" aria-label="Scroll to top">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            const navToggle = document.getElementById('mobile-nav-toggle');
+            const navClose = document.getElementById('mobile-nav-close');
+            const mobileNav = document.getElementById('mobile-nav');
+            const navLinks = mobileNav.querySelectorAll('a');
+            const toggleMobileNav = (show) => {
+                if (show) {
+                    mobileNav.style.right = '0';
+                    navToggle.style.display = 'none'; // Hides the menu icon when nav is open
+                    document.body.style.overflow = 'hidden'; // Prevent scrolling when menu is open
+                } else {
+                    mobileNav.style.right = '-300px';
+                    navToggle.style.display = 'block'; // Shows the menu icon when nav is closed
+                    document.body.style.overflow = '';
+                }
+            };
+            navToggle.addEventListener('click', () => toggleMobileNav(true));
+            navClose.addEventListener('click', () => toggleMobileNav(false));
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    toggleMobileNav(false);
+                    if (this.href.includes('index.html')) { window.location.href = this.getAttribute('href'); }
+                });
+            });
+
+            const scrollTopButton = document.getElementById('scroll-top');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) { scrollTopButton.classList.remove('opacity-0'); scrollTopButton.classList.add('opacity-100'); } 
+                else { scrollTopButton.classList.remove('opacity-100'); scrollTopButton.classList.add('opacity-0'); }
+            });
+            scrollTopButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
